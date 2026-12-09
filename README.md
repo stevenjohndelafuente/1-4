@@ -1,2 +1,3 @@
 # 1-4
-1-4 figma only
+front-end only
+1-4  -steven
