@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your BAU orders account">
+    <title>Create your account · BAUExpress</title>
+    <link rel="stylesheet" href="all.css">
+  </head>
+  <body class="account-page">
+    <div class="page">
+      <aside class="sidebar">
+        <a class="back-link" href="entry.html">← Back to home</a>
+        <div class="sidebar-copy">
+          <h2>One account for all your BAU orders.</h2>
+          <p>
+            Use your RTU student number so the BAU staff can match your order
+            slip when you claim your items.
+          </p>
+        </div>
+        <div class="sidebar-footer">
+          Rizal Technological University · Business Affairs Unit
+        </div>
+      </aside>
+
+      <main>
+        <form id="create-account-form">
+          <h1>Create your account</h1>
+          <p class="intro">
+            Fill in your details exactly as they appear on your RTU registration form.
+          </p>
+
+          <fieldset>
+            <legend>1 · Student info</legend>
+            <label class="field-label" for="student-number">Student number</label>
+            <input id="student-number" name="studentNumber" type="text" placeholder="2023-123456" required>
+
+            <div class="name-grid">
+              <div>
+                <label class="field-label" for="first-name">First name</label>
+                <input id="first-name" name="firstName" type="text" required>
+              </div>
+              <div>
+                <div class="label-row">
+                  <label for="middle-name">Middle name</label>
+                  <span class="optional">optional</span>
+                </div>
+                <input id="middle-name" name="middleName" type="text">
+              </div>
+              <div>
+                <label class="field-label" for="last-name">Last name</label>
+                <input id="last-name" name="lastName" type="text" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2 · Campus &amp; department</legend>
+            <span class="field-label campus-heading">Campus</span>
+            <div class="campus-grid">
+              <label class="campus-option">
+                <input type="radio" name="campus" value="Pasig" required>
+                Pasig
+              </label>
+              <label class="campus-option">
+                <input type="radio" name="campus" value="Mandaluyong">
+                Mandaluyong
+              </label>
+            </div>
+
+            <div class="college-field">
+              <label class="field-label" for="college">College / Institute</label>
+              <input
+                id="college"
+                name="college"
+                type="search"
+                placeholder="Type to search, e.g. ICS, Engineering, Psychology"
+                autocomplete="off"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-controls="college-suggestions"
+                aria-expanded="false"
+                required
+              >
+              <ul class="suggestions" id="college-suggestions" role="listbox" hidden></ul>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3 · Password</legend>
+            <div class="password-grid">
+              <div>
+                <div class="label-row">
+                  <label for="password">Password</label>
+                  <span class="hint">min. 8 characters</span>
+                </div>
+                <input id="password" name="password" type="password" minlength="8" required>
+              </div>
+              <div>
+                <label class="field-label" for="confirm-password">Confirm password</label>
+                <input id="confirm-password" name="confirmPassword" type="password" minlength="8" required>
+              </div>
+            </div>
+            <button class="show-password" id="toggle-password" type="button" aria-pressed="false">
+              <span aria-hidden="true">◉</span>
+              <span>Show password</span>
+            </button>
+          </fieldset>
+
+          <button class="submit-button" type="submit">Create account</button>
+          <p class="login-prompt">
+            Already have an account?
+            <a href="log in(student).html">Log in</a>
+          </p>
+        </form>
+      </main>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

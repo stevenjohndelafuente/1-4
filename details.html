@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official RTU Polo (Male) - BAUExpress</title>
+  <link rel="stylesheet" href="all.css">
+</head>
+<body class="details-page">
+  <header class="topbar">
+    <a class="brand" href="all items.html" aria-label="BAUExpress home">
+      <img class="brand-logo" src="pics/Logo bau.png" alt="BAUExpress logo">
+      <span class="brand-copy">
+        <strong>BAU<span class="brand-express">Express</span></strong>
+        <small>RTU BUSINESS AFFAIRS UNIT</small>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <button class="icon-button" type="button" aria-label="Shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="20" r="1"></circle>
+          <circle cx="18" cy="20" r="1"></circle>
+          <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"></path>
+        </svg>
+        <span class="cart-count" hidden>0</span>
+      </button>
+      <button class="account" type="button">
+        <span class="account-badge">JD</span>
+        <span>My Account</span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" hidden>
+    <div class="cart-header">
+      <h2>Cart (<span id="cart-heading-count">0</span>)</h2>
+      <button class="cart-close" id="cart-close" type="button" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><strong>Total</strong><strong id="cart-total">₱0.00</strong></div>
+      <button class="cart-checkout" id="cart-checkout" type="button">Proceed to order slip</button>
+    </div>
+  </aside>
+
+  <main class="details-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="all items.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+        All items
+      </a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" id="breadcrumb-title">Official RTU Polo (Male)</span>
+    </nav>
+
+    <section class="detail-panel" aria-labelledby="product-title">
+      <div class="detail-image-wrap">
+        <img class="detail-image" id="detail-image" src="pics/rtu uniform(male).png" alt="Official RTU Polo for male students">
+      </div>
+
+      <div class="detail-info">
+        <span class="detail-tag" id="product-category">Uniform</span>
+        <h1 id="product-title">Official RTU Polo (Male)</h1>
+        <p class="detail-stock" id="product-stock">412 ordered <span aria-hidden="true">·</span> 76 pcs available</p>
+
+        <div class="detail-price">
+          <p id="product-price">₱380.00 – ₱460.00</p>
+          <span id="price-note">Price depends on size</span>
+        </div>
+
+        <div class="size-picker">
+          <span class="size-label">Choose a size</span>
+          <div class="size-options" role="group" aria-label="Available sizes">
+            <button type="button" class="size-option" aria-pressed="false" data-size="XS">XS</button>
+            <button type="button" class="size-option" aria-pressed="false" data-size="S">S</button>
+            <button type="button" class="size-option" aria-pressed="false" data-size="M">M</button>
+            <button type="button" class="size-option" aria-pressed="false" data-size="L">L</button>
+            <button type="button" class="size-option" aria-pressed="false" data-size="XL">XL</button>
+            <button type="button" class="size-option" disabled aria-label="2XL - unavailable">2XL</button>
+          </div>
+        </div>
+
+        <dl class="detail-facts">
+          <dt>Claim at</dt>
+          <dd>BAO Office</dd>
+          <dt>Payment</dt>
+          <dd>Cash at RTU Cashier (with order slip)</dd>
+        </dl>
+
+        <div class="detail-actions">
+          <button class="detail-button detail-button-secondary" id="add-to-cart" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="20" r="1"></circle>
+              <circle cx="18" cy="20" r="1"></circle>
+              <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"></path>
+            </svg>
+            Add to cart
+          </button>
+          <button class="detail-button detail-button-primary" id="order-now" type="button">Buy now</button>
+        </div>
+        <p class="detail-message" id="detail-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="item-details">
+      <h2>Item details</h2>
+      <p id="product-description">Light blue cotton-blend polo with embroidered RTU patch. Required for regular class days.</p>
+      <ul>
+        <li>Made for RTU Mandaluyong students</li>
+        <li>You can claim this item at the BAO Office</li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="choice-modal" id="choice-modal" role="dialog" aria-modal="true" aria-labelledby="choice-title" hidden>
+    <button class="modal-backdrop" type="button" tabindex="-1" aria-label="Close size selection"></button>
+    <div class="choice-dialog">
+      <div class="choice-header">
+        <h2 id="choice-title">Select size and quantity</h2>
+        <button class="choice-close" id="choice-close" type="button" aria-label="Close">×</button>
+      </div>
+
+      <div class="choice-content">
+        <div class="choice-item">
+          <div class="choice-item-image">
+            <img id="choice-image" src="pics/rtu uniform(male).png" alt="">
+          </div>
+          <h3 id="choice-name">Official RTU Polo (Male)</h3>
+          <p id="choice-description">White cotton-blend polo with embroidered RTU patch. Required for regular class days.</p>
+        </div>
+
+        <div class="choice-options">
+          <div class="choice-price" id="choice-price">₱380.00 – ₱460.00</div>
+          <p id="choice-price-note">Pick a size to see the price</p>
+
+          <div class="choice-size-group">
+            <div class="choice-size-heading">
+              <strong>Size</strong>
+              <span class="choice-sizing-note">Need help with the size? Ask at the BAO.</span>
+            </div>
+            <div class="choice-sizes" id="choice-sizes" role="group" aria-label="Available sizes"></div>
+          </div>
+
+          <div class="choice-quantity">
+            <strong>Quantity</strong>
+            <div class="quantity-control">
+              <button type="button" id="quantity-minus" aria-label="Decrease quantity">−</button>
+              <input id="quantity-input" type="text" value="1" readonly aria-label="Quantity">
+              <button type="button" id="quantity-plus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="choice-summary">
+            <div>
+              <strong>Price summary</strong>
+              <span id="summary-size">No size selected</span>
+              <span>Extra fee</span>
+            </div>
+            <div>
+              <span></span>
+              <span id="summary-subtotal">₱0.00</span>
+              <span>₱0.00</span>
+            </div>
+            <div class="choice-total">
+              <strong>Total</strong>
+              <strong id="summary-total">₱0.00</strong>
+            </div>
+          </div>
+
+          <p class="choice-payment"><span>i</span> Pay at the RTU Cashier. An order slip will be made after checkout.</p>
+        </div>
+      </div>
+
+      <div class="choice-footer">
+        <button class="choice-back" id="choice-back" type="button">‹&nbsp; Back to item page</button>
+        <div class="choice-actions">
+          <button class="choice-add" id="choice-add" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="20" r="1"></circle>
+              <circle cx="18" cy="20" r="1"></circle>
+              <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"></path>
+            </svg>
+            Add to cart
+          </button>
+          <button class="choice-proceed" id="choice-proceed" type="button">Go to order slip</button>
+        </div>
+      </div>
+    </div>
+  </div>  
+
+    <script src="script.js"></script>
+</body>
+</html>

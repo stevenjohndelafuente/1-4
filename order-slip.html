@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Slip - BAUExpress</title>
+  <link rel="stylesheet" href="all.css">
+</head>
+<body class="order-slip-page">
+  <header class="topbar">
+    <a class="brand" href="all items.html" aria-label="BAUExpress home">
+      <img class="brand-logo" src="pics/Logo bau.png" alt="BAUExpress logo">
+      <span class="brand-copy">
+        <strong>BAU<span class="brand-express">Express</span></strong>
+        <small>RTU BUSINESS AFFAIRS UNIT</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <button class="account" type="button">
+        <span class="account-badge">JD</span>
+        <span>My Account</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="order-slip-main">
+    <div class="order-success" role="status">
+      <span class="success-icon">✓</span>
+      <p><strong>Your order is placed!</strong> Print this slip and pay at the RTU Cashier on or before <strong id="pay-deadline">Dec 8, 2026</strong>. Orders that are not paid will be cancelled.</p>
+    </div>
+
+    <div class="order-slip-layout">
+      <section class="order-slip-card" id="printable-slip">
+        <div class="slip-header">
+          <div class="slip-office">
+            <span class="slip-logo">B</span>
+            <div>
+              <span>RIZAL TECHNOLOGICAL UNIVERSITY</span>
+              <strong>Business Administration Office</strong>
+            </div>
+          </div>
+          <div class="slip-title">
+            <strong>ORDER SLIP</strong>
+            <span id="slip-number">BAO-000000-0000</span>
+          </div>
+        </div>
+
+        <div class="slip-student-grid">
+          <div>
+            <small>STUDENT NO.</small>
+            <strong id="student-number">2023-194512</strong>
+            <span>College/Institute</span>
+            <strong id="student-institute">College of Computer Studies (ICS)</strong>
+          </div>
+          <div>
+            <small>NAME</small>
+            <strong id="student-name">Juan Dela Cruz</strong>
+            <span>Course</span>
+            <strong id="student-course">—</strong>
+          </div>
+          <div>
+            <small>CAMPUS</small>
+            <strong>Mandaluyong</strong>
+            <span>Year/Section</span>
+            <strong>—</strong>
+          </div>
+          <div>
+            <small>DATE ORDERED</small>
+            <strong id="date-ordered">—</strong>
+            <span>PAY ON OR BEFORE</span>
+            <strong id="pay-before">—</strong>
+          </div>
+        </div>
+
+        <table class="slip-table">
+          <thead>
+            <tr>
+              <th>ITEM</th>
+              <th>SIZE</th>
+              <th>UNIT PRICE</th>
+              <th>QTY</th>
+              <th>AMOUNT</th>
+            </tr>
+          </thead>
+          <tbody id="slip-items"></tbody>
+        </table>
+
+        <div class="slip-total">
+          <strong>TOTAL AMOUNT TO PAY</strong>
+          <strong id="slip-total">₱0.00</strong>
+        </div>
+
+        <div class="slip-reminders">
+          <strong>Reminders:</strong>
+          <ul>
+            <li>Pay at the RTU Cashier and have this slip stamped.</li>
+            <li>Upload a photo of the stamped slip in BAUExpress.</li>
+            <li>Bring this slip and your school ID when claiming.</li>
+            <li>Unpaid orders are cancelled after 3 days.</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside class="slip-actions">
+        <h2>Next steps</h2>
+        <ol>
+          <li><span>1</span> Print or save this order slip.</li>
+          <li><span>2</span> Pay at the RTU Cashier and ask for your slip to be stamped.</li>
+          <li><span>3</span> Take a clear photo of the stamped slip.</li>
+          <li><span>4</span> Upload the photo and wait for the BAO to verify it.</li>
+        </ol>
+        <button type="button" class="slip-button slip-print" id="print-slip">Print order slip</button>
+        <button type="button" class="slip-button slip-upload" id="open-slip-upload">
+          <svg class="slip-upload-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 9v3.5A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5V9"></path>
+            <path d="M8 10V2m-3 3 3-3 3 3"></path>
+          </svg>
+          I already paid
+        </button>
+        <p class="upload-submission-status" id="upload-success-message" role="status" hidden>
+          Stamped slip sent for verification.
+        </p>
+        <a class="slip-button slip-orders" href="my-orders.html">Go to My Orders</a>
+      </aside>
+    </div>
+  </main>
+
+  <div class="upload-modal" id="upload-slip-modal" role="dialog" aria-modal="true" aria-labelledby="upload-slip-title" hidden>
+    <button class="upload-modal-backdrop" type="button" aria-label="Close upload dialog"></button>
+    <section class="upload-dialog">
+      <header class="upload-dialog-header">
+        <div>
+          <h2 id="upload-slip-title">Upload stamped slip</h2>
+          <span id="upload-order-number">BAO-000000-0000</span>
+        </div>
+        <button type="button" class="upload-dialog-close" id="upload-dialog-close" aria-label="Close">×</button>
+      </header>
+      <div class="upload-dialog-content">
+        <button type="button" class="upload-dropzone" id="upload-dropzone">
+          <svg class="upload-image-icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 3h14v14H3z"></path>
+            <circle cx="7" cy="7" r="1"></circle>
+            <path d="m4 15 4-5 3 3 2-2 3 4"></path>
+          </svg>
+          <strong><span>Click to choose a photo</span> or drag it here</strong>
+          <small>JPG or PNG · make sure the stamp is readable</small>
+        </button>
+        <input type="file" id="stamped-slip-file" accept="image/jpeg,image/png" hidden>
+        <p class="upload-file-name" id="upload-file-name" hidden></p>
+        <p class="upload-error" id="upload-error" role="alert" hidden></p>
+      </div>
+      <footer class="upload-dialog-footer">
+        <button type="button" class="upload-cancel" id="upload-cancel">Cancel</button>
+        <button type="button" class="upload-submit" id="upload-submit" disabled>Send for verification</button>
+      </footer>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

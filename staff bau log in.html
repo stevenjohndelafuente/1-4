@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BAOExpress staff login">
+    <title>Staff log in · BAUExpress</title>
+    <link rel="stylesheet" href="all.css">
+  </head>
+  <body class="staff-login-page">
+    <main class="staff-login-main">
+      <div class="staff-login-card">
+        <a class="staff-back-link" href="entry.html">← Back to student site</a>
+
+        <form class="staff-login-form" id="staff-login-form">
+          <div class="staff-brand">
+            <img
+              class="staff-brand-logo"
+              src="pics/Logo bau.png"
+              alt="BAU logo"
+            >
+            <div>
+              <div class="staff-brand-name">
+                <span>BAU</span><span>Express</span>
+              </div>
+              <div class="staff-brand-subtitle">
+                RTU Business Admin Office
+              </div>
+            </div>
+          </div>
+
+          <h1>Staff log in</h1>
+          <p class="staff-login-intro">
+            For BAO personnel only. Accounts are given by the office head.
+          </p>
+
+          <div class="staff-login-fields">
+            <div>
+              <label for="staff-id">Staff ID</label>
+              <input
+                id="staff-id"
+                name="staffId"
+                type="text"
+                placeholder="Place your Staff ID here"
+                autocomplete="username"
+                required
+              >
+            </div>
+            <div>
+              <label for="password">Password</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Place your password here"
+                autocomplete="current-password"
+                required
+              >
+            </div>
+          </div>
+
+          <button type="submit">Log in to admin panel</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

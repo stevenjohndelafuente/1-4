@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders - BAUExpress</title>
+  <link rel="stylesheet" href="all.css">
+</head>
+<body class="my-orders-page">
+  <header class="topbar">
+    <a class="brand" href="all items.html" aria-label="BAUExpress home">
+      <img class="brand-logo" src="pics/Logo bau.png" alt="BAUExpress logo">
+      <span class="brand-copy">
+        <strong>BAU<span class="brand-express">Express</span></strong>
+        <small>RTU BUSINESS AFFAIRS UNIT</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-button" type="button" aria-label="Shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="20" r="1"></circle>
+          <circle cx="18" cy="20" r="1"></circle>
+          <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"></path>
+        </svg>
+        <span class="cart-count" hidden>0</span>
+      </button>
+      <button class="account" type="button">
+        <span class="account-badge">JD</span>
+        <span>My Account</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="account-layout">
+    <aside class="account-sidebar">
+      <div class="account-profile">
+        <span class="profile-badge">JD</span>
+        <div>
+          <strong>Juan Dela Cruz</strong>
+          <span>2023-194512</span>
+        </div>
+      </div>
+      <nav class="account-nav" aria-label="Account navigation">
+        <button class="active" type="button" data-account-view="orders"><span>▣</span> My Orders</button>
+        <button type="button" data-account-view="profile"><span>♙</span> Profile Details</button>
+        <button type="button" data-account-view="logout"><span>↪</span> Log out</button>
+      </nav>
+    </aside>
+
+    <section class="orders-section">
+      <div class="account-view-header">
+        <h1 id="account-heading">My Orders</h1>
+        <button class="profile-edit" id="profile-edit" type="button" hidden>✎ Edit</button>
+      </div>
+      <div id="orders-view">
+        <div class="order-tabs" role="tablist" aria-label="Order status">
+          <button class="active" type="button" data-order-tab="ongoing">Ongoing (<span id="ongoing-count">0</span>)</button>
+          <button type="button" data-order-tab="completed">Completed (<span id="completed-count">0</span>)</button>
+          <button type="button" data-order-tab="cancelled">Cancelled (<span id="cancelled-count">0</span>)</button>
+        </div>
+        <div class="orders-list" id="orders-list"></div>
+        <div class="orders-empty" id="orders-empty" hidden>No orders in this section.</div>
+      </div>
+      <div class="profile-view" id="profile-view" hidden>
+        <section class="profile-card" aria-label="Student information">
+          <div class="profile-fields">
+            <div class="profile-field"><span>Student number</span><strong data-profile-value="studentNumber">2023-104512</strong></div>
+            <div class="profile-field"><span>First name</span><strong data-profile-value="firstName">Juan</strong></div>
+            <div class="profile-field"><span>Middle name</span><strong data-profile-value="middleName">Santos</strong></div>
+            <div class="profile-field"><span>Last name</span><strong data-profile-value="lastName">Dela Cruz</strong></div>
+            <div class="profile-field"><span>Campus</span><strong data-profile-value="campus">Mandaluyong</strong></div>
+            <div class="profile-field"><span>College / Institute</span><strong>Institute of Computer Studies (ICS)</strong></div>
+            <div class="profile-field"><span>Program</span><strong>—</strong></div>
+          </div>
+        </section>
+        <p class="profile-note">For changes to your college or program, please go to the BAO office.</p>
+        <section class="size-preference-card">
+          <div class="preference-heading">
+            <h2>Saved Size Preference</h2>
+            <span id="saved-size-badge">Not set</span>
+          </div>
+          <p>Save the size you usually wear so it is easier to order uniforms.</p>
+          <strong class="preference-label">Choose size <span>·</span> <b id="selected-size-label">Not set</b></strong>
+          <div class="preferred-sizes" role="group" aria-label="Preferred size">
+            <button type="button" data-preferred-size="XS">XS</button>
+            <button type="button" data-preferred-size="S">S</button>
+            <button type="button" data-preferred-size="M">M</button>
+            <button type="button" data-preferred-size="L">L</button>
+            <button type="button" data-preferred-size="XL">XL</button>
+            <button type="button" data-preferred-size="2XL">2XL</button>
+          </div>
+          <div class="preference-save-row">
+            <span id="preference-hint">Choose a size and save it.</span>
+            <button id="save-preference" type="button">Save size</button>
+          </div>
+          <small>Confirm your fit with the BAO office before ordering.</small>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="upload-modal" id="upload-slip-modal" role="dialog" aria-modal="true" aria-labelledby="upload-slip-title" hidden>
+    <button class="upload-modal-backdrop" type="button" aria-label="Close upload dialog"></button>
+    <section class="upload-dialog">
+      <header class="upload-dialog-header">
+        <div>
+          <h2 id="upload-slip-title">Upload stamped slip</h2>
+          <span id="upload-order-number">BAO-000000-0000</span>
+        </div>
+        <button type="button" class="upload-dialog-close" id="upload-dialog-close" aria-label="Close">×</button>
+      </header>
+      <div class="upload-dialog-content">
+        <button type="button" class="upload-dropzone" id="upload-dropzone">
+          <svg class="upload-image-icon" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 3h14v14H3z"></path>
+            <circle cx="7" cy="7" r="1"></circle>
+            <path d="m4 15 4-5 3 3 2-2 3 4"></path>
+          </svg>
+          <strong><span>Click to choose a photo</span> or drag it here</strong>
+          <small>JPG or PNG · make sure the stamp is readable</small>
+        </button>
+        <input type="file" id="stamped-slip-file" accept="image/jpeg,image/png" hidden>
+        <p class="upload-file-name" id="upload-file-name" hidden></p>
+        <p class="upload-error" id="upload-error" role="alert" hidden></p>
+        <a class="upload-slip-link" href="order-slip.html">View printable order slip</a>
+      </div>
+      <footer class="upload-dialog-footer">
+        <button type="button" class="upload-cancel" id="upload-cancel">Cancel</button>
+        <button type="button" class="upload-submit" id="upload-submit" disabled>Send for verification</button>
+      </footer>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

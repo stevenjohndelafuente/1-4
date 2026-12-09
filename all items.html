@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAUExpress - All Items</title>
+  <link rel="stylesheet" href="all.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="all items.html" aria-label="BAUExpress home">
+      <img class="brand-logo" src="pics/Logo bau.png" alt="BAUExpress logo">
+      <span class="brand-copy">
+        <strong>BAU<span class="brand-express">Express</span></strong>
+        <small>RTU BUSINESS AFFAIRS UNIT</small>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <button class="icon-button" type="button" aria-label="Shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="20" r="1"></circle>
+          <circle cx="18" cy="20" r="1"></circle>
+          <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"></path>
+        </svg>
+        <span class="cart-count" hidden>0</span>
+      </button>
+      <button class="account" type="button">
+        <span class="account-badge">JD</span>
+        <span>My Account</span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" hidden>
+    <div class="cart-header">
+      <h2>Cart (<span id="cart-heading-count">0</span>)</h2>
+      <button class="cart-close" id="cart-close" type="button" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><strong>Total</strong><strong id="cart-total">₱0.00</strong></div>
+      <button class="cart-checkout" id="cart-checkout" type="button">Proceed to order slip</button>
+    </div>
+  </aside>
+
+  <main class="shop">
+    <section class="intro">
+      <div class="welcome">Hi, <strong>Juan</strong> &#183; Mandaluyong Campus</div>
+      <h1>What do you need for this semester?</h1>
+
+      <label class="search" for="search-input">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6"></circle>
+          <path d="m16 16 4 4"></path>
+        </svg>
+        <input id="search-input" type="search" placeholder="Search for uniforms, PE gear, or books" autocomplete="off">
+      </label>
+    </section>
+
+    <section class="catalog" aria-label="Product catalog">
+      <div class="catalog-toolbar">
+        <div class="tabs" role="tablist" aria-label="Product categories">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-category="all">All items</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-category="uniforms">Uniforms</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-category="pe">PE Uniforms</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-category="nstp">NSTP Uniform</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-category="books">Books &amp; Modules</button>
+        </div>
+        <span class="item-count"><span class="coin">i</span><span id="item-count">10</span> items</span>
+      </div>
+
+      <div class="grid">
+        <a class="product-card" href="details.html?item=male-uniform" data-category="uniforms" data-name="RTU Male Uniform Shirt">
+          <div class="product-media">
+            <span class="tag">Uniform</span>
+            <img src="pics/rtu uniform(male).png" alt="RTU male uniform shirt">
+          </div>
+          <div class="product-info">
+            <h2>Official RTU Polo (Male)</h2>
+            <div class="price"><strong>&#8369;380.00 - 460.00</strong></div>
+            <small>412 ordered</small>
+          </div>
+        </a>
+
+        <a class="product-card" href="details.html?item=female-uniform" data-category="uniforms" data-name="RTU Female Uniform Blouse">
+          <div class="product-media">
+            <span class="tag">Uniform</span>
+            <img src="pics/rtu uniform(female).png" alt="RTU female uniform blouse">
+          </div>
+          <div class="product-info">
+            <h2>Official RTU Blouse (Female)</h2>
+            <div class="price"><strong>&#8369;360.00 - 460.00</strong></div>
+            <small>389 ordered</small>
+          </div>
+        </a>
+
+        <a class="product-card" href="details.html?item=pe-shirt" data-category="pe" data-name="PE Shirt">
+          <div class="product-media">
+            <span class="tag pe-tag">PE</span>
+            <img src="pics/rtu pe shirt.png" alt="RTU PE shirt">
+          </div>
+          <div class="product-info">
+            <h2>PE T-Shirt</h2>
+            <div class="price"><strong>&#8369;320.00 - 380.00</strong></div>
+            <small>530 ordered</small>
+          </div>
+        </a>
+
+        <a class="product-card" href="details.html?item=pe-pants" data-category="pe" data-name="PE Jogging Pants">
+          <div class="product-media">
+            <span class="tag pe-tag">PE</span>
+            <img src="pics/rtu pe jogging pants.png" alt="RTU PE jogging pants">
+          </div>
+          <div class="product-info">
+            <h2>PE Jogging Pants</h2>
+            <div class="price"><strong>&#8369;380.00 - 440.00</strong></div>
+            <small>301 ordered</small>
+          </div>
+        </a>
+
+        <a class="product-card" href="details.html?item=nstp-shirt" data-category="nstp" data-name="NSTP Shirt">
+          <div class="product-media">
+            <span class="tag">NSTP</span>
+            <img src="pics/rtu nstp shirt.png" alt="RTU NSTP shirt">
+          </div>
+          <div class="product-info">
+            <h2>NSTP Shirt</h2>
+            <div class="price"><strong>&#8369;320.00</strong></div>
+            <small>19 ordered</small>
+          </div>
+        </a>
+
+        <a class="product-card" href="details.html?item=uniform-pants" data-category="uniforms" data-name="RTU Uniform Pants">
+          <div class="product-media">
+            <span class="tag">Uniform</span>
+            <img src="pics/rtu pants.png" alt="RTU uniform pants">
+          </div>
+          <div class="product-info">
+            <h2>RTU Uniform Pants</h2>
+            <div class="price"><strong>&#8369;450.00 - 550.00</strong></div>
+            <small>15 ordered</small>
+          </div>
+        </a>
+
+        <a class="product-card" href="details.html?item=uniform-skirt" data-category="uniforms" data-name="RTU Uniform Skirt">
+          <div class="product-media">
+            <span class="tag">Uniform</span>
+            <img src="pics/rtu skirt.png" alt="RTU uniform skirt">
+          </div>
+          <div class="product-info">
+            <h2>RTU Uniform Skirt</h2>
+            <div class="price"><strong>&#8369;420.00 - 520.00</strong></div>
+            <small>10 ordered</small>
+          </div>
+        </a>
+
+        <a class="product-card" href="details.html?item=purposive-communication" data-category="books" data-name="NSTP Learning Module">
+          <div class="product-media">
+            <span class="tag book-tag">Book</span>
+            <img src="pics/Image book (Purposive Communication).png" alt="Purposive Communication book">
+          </div>
+          <div class="product-info">
+            <h2>Purposive Communication</h2>
+            <div class="price"><strong>&#8369;250.00</strong></div>
+            <small>31 ordered</small>
+          </div>
+        </a>
+
+        <a class="product-card" href="details.html?item=mathematics" data-category="books" data-name="Mathematics in the Modern World">
+          <div class="product-media">
+            <span class="tag book-tag">Book</span>
+            <img src="pics/Image book(Mathematics in the Modern World) - Copy.png" alt="Mathematics in the Modern World book">
+          </div>
+          <div class="product-info">
+            <h2>Mathematics in the Modern World</h2>
+            <div class="price"><strong>&#8369;320.00</strong></div>
+            <small>26 ordered</small>
+          </div>
+        </a>
+
+        <a class="product-card out-of-stock" href="details.html?item=philippine-history" data-category="books" data-name="Readings in Philippine History">
+          <div class="product-media">
+            <span class="tag book-tag">Book</span>
+            <span class="stock-overlay">Out of stock</span>
+            <img src="pics/Image book (Readings in Philippine History).png" alt="Readings in Philippine History book">
+          </div>
+          <div class="product-info">
+            <h2>Readings in Philippine History</h2>
+            <div class="price"><strong>&#8369;230.00</strong></div>
+            <small>Out of stock</small>
+          </div>
+        </a>
+      </div>
+        
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
